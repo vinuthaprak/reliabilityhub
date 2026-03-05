@@ -1,0 +1,38 @@
+{
+  "services": [
+    {
+      "name": "checkout-service",
+      "team": "payments-platform",
+      "owner": "payments-team@example.com",
+      "slack_channel": "#payments-oncall",
+      "grafana_dashboard": "https://grafana.example.com/d/checkout",
+      "openobserve_dashboard": "https://openobserve.example.com/checkout",
+      "dependencies": ["inventory-service", "auth-service", "payment-gateway"],
+      "recent_incidents": "2024-11-29: latency spike during Black Friday traffic",
+      "vendors": ["Stripe", "PayPal"]
+    },
+    {
+      "name": "inventory-service",
+      "team": "supply-chain",
+      "owner": "supply-chain@example.com",
+      "slack_channel": "#inventory-oncall",
+      "grafana_dashboard": "https://grafana.example.com/d/inventory",
+      "openobserve_dashboard": "https://openobserve.example.com/inventory",
+      "dependencies": ["database-cluster", "cache-service"],
+      "recent_incidents": "None",
+      "vendors": ["Oracle"]
+    }
+  ],
+  "vendors": {
+    "P0": [
+      {"name": "Cloud Support", "contact": "1-800-555-0001", "sla": "15 min response"},
+      {"name": "Network Ops", "contact": "1-800-555-0002", "sla": "15 min response"}
+    ],
+    "P1": [
+      {"name": "Cloud Support", "contact": "1-800-555-0001", "sla": "30 min response"}
+    ],
+    "P2": [
+      {"name": "General Support", "contact": "support@example.com", "sla": "2 hour response"}
+    ]
+  }
+}
